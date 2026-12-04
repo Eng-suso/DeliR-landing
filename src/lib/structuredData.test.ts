@@ -22,6 +22,10 @@ describe('public search metadata', () => {
     for (const claim of ['offers', 'aggregateRating', 'review']) expect(software).not.toHaveProperty(claim);
     expect(graph.find(item => item['@type'] === 'Organization')).toMatchObject({ url: 'https://delir.it/', sameAs: ['https://www.linkedin.com/company/delir/'] });
   });
+  it('ties the typed brand spellings to the site name', () => {
+    const graph = structuredData('/', 'it')['@graph'] as Record<string, unknown>[];
+    for (const type of ['Organization', 'WebSite', 'SoftwareApplication']) expect(graph.find(item => item['@type'] === type)).toMatchObject({ name: 'DeliR', alternateName: ['Delir', 'delir.it'] });
+  });
   it('gives missing pages no canonical and lists only indexable routes', () => {
     expect(pageMetadata('/missing', 'it').canonical).toBe('');
     expect(structuredData('/missing', 'it')['@graph'].some(item => (item as { '@type': string })['@type'] === 'WebPage')).toBe(false);
